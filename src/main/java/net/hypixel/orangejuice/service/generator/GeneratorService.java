@@ -30,6 +30,27 @@ public abstract class GeneratorService {
     }
 
     protected static GeneratedObject internalGenerateDialogue(String[] dialogue, @NotNull Integer maxLineLength, @Nullable String skinValue, @Nullable String texturePack) {
+        MinecraftTooltipGenerator tooltipGenerator = buildDialogueTooltip(dialogue, maxLineLength, texturePack);
+
+        GeneratorImageBuilder generatorImageBuilder = new GeneratorImageBuilder()
+            .addGenerator(tooltipGenerator);
+
+        if (skinValue != null) {
+            MinecraftPlayerHeadGenerator playerHeadGenerator = new MinecraftPlayerHeadGenerator.Builder()
+                .withSkin(skinValue)
+                .withScale(-2)
+                .build();
+            generatorImageBuilder.addGenerator(0, playerHeadGenerator);
+        }
+
+        return generatorImageBuilder.build();
+    }
+
+    protected static String internalGenerateDialogueAnsi(String[] dialogue, @NotNull Integer maxLineLength, @Nullable String texturePack) {
+        return buildDialogueTooltip(dialogue, maxLineLength, texturePack).renderAnsi();
+    }
+
+    private static MinecraftTooltipGenerator buildDialogueTooltip(String[] dialogue, @NotNull Integer maxLineLength, @Nullable String texturePack) {
         PackId packId = getPackId(texturePack);
         MinecraftTooltipGenerator.Builder tooltipGenerator = new MinecraftTooltipGenerator.Builder()
             .withItemLore(String.join("\n", dialogue))
@@ -45,18 +66,7 @@ public abstract class GeneratorService {
             tooltipGenerator.withTextColorRemap(SKYBLOCK_TEXT_COLOR_REMAP);
         }
 
-        GeneratorImageBuilder generatorImageBuilder = new GeneratorImageBuilder()
-            .addGenerator(tooltipGenerator.build());
-
-        if (skinValue != null) {
-            MinecraftPlayerHeadGenerator playerHeadGenerator = new MinecraftPlayerHeadGenerator.Builder()
-                .withSkin(skinValue)
-                .withScale(-2)
-                .build();
-            generatorImageBuilder.addGenerator(0, playerHeadGenerator);
-        }
-
-        return generatorImageBuilder.build();
+        return tooltipGenerator.build();
     }
 
     protected static @Nullable PackId getPackId(@Nullable String texturePack) {

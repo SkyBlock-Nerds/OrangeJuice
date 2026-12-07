@@ -78,9 +78,9 @@
         </dependency>
 
         <dependency>
-            <groupId>com.github.Aerhhh</groupId>
+            <groupId>com.github.SocksM.MinecraftImageGenerator</groupId>
             <artifactId>MinecraftImageGenerator</artifactId>
-            <version>7d978fb7ea</version>
+            <version>ansi-rendering-021b3abab5-1</version>
         </dependency>
     </dependencies>
 

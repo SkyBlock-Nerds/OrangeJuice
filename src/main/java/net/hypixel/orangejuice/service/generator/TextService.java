@@ -19,6 +19,37 @@ public class TextService extends GeneratorService {
         @Nullable String texturePack,
         @Nullable String tooltipStyle
     ) {
+        MinecraftTooltipGenerator tooltipGenerator = createTooltipGenerator(
+            text, centered, alpha, padding, maxLineLength, renderBorder, texturePack, tooltipStyle
+        );
+        return new GeneratorImageBuilder().addGenerator(tooltipGenerator).build();
+    }
+
+    public static String generateAnsi(
+        String text,
+        @Nullable Boolean centered,
+        @Nullable Integer alpha,
+        @Nullable Integer padding,
+        @Nullable Integer maxLineLength,
+        @Nullable Boolean renderBorder,
+        @Nullable String texturePack,
+        @Nullable String tooltipStyle
+    ) {
+        return createTooltipGenerator(
+            text, centered, alpha, padding, maxLineLength, renderBorder, texturePack, tooltipStyle
+        ).renderAnsi();
+    }
+
+    private static MinecraftTooltipGenerator createTooltipGenerator(
+        String text,
+        @Nullable Boolean centered,
+        @Nullable Integer alpha,
+        @Nullable Integer padding,
+        @Nullable Integer maxLineLength,
+        @Nullable Boolean renderBorder,
+        @Nullable String texturePack,
+        @Nullable String tooltipStyle
+    ) {
         centered = centered != null && centered;
         alpha = alpha == null ? MinecraftTooltip.DEFAULT_ALPHA : alpha;
         padding = padding == null ? MinecraftTooltip.DEFAULT_PADDING : padding;
@@ -42,7 +73,6 @@ public class TextService extends GeneratorService {
             tooltipGenerator = tooltipGenerator.withTextColorRemap(InventoryService.SKYBLOCK_TEXT_COLOR_REMAP);
         }
 
-        generatorImageBuilder.addGenerator(tooltipGenerator.build());
-        return generatorImageBuilder.build();
+        return tooltipGenerator.build();
     }
 }

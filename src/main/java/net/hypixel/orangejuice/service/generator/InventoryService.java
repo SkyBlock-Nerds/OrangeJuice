@@ -35,22 +35,39 @@ public class InventoryService extends GeneratorService {
 
         if (hoveredItemString != null) {
             PackId packId = getPackId(texturePack);
-            MinecraftTooltipGenerator.Builder tooltipGenerator = new MinecraftTooltipGenerator.Builder()
-                .withItemLore(hoveredItemString)
-                .withAlpha(MinecraftTooltip.DEFAULT_ALPHA)
-                .withPadding(MinecraftTooltip.DEFAULT_PADDING)
-                .hasFirstLinePadding(false)
-                .withRenderBorder(true)
-                .withTooltipStyle(tooltipStyle)
-                .withPack(packId);
-
-            if (ShouldApplyHypixelSkyblockTextColor(packId)) {
-                tooltipGenerator = tooltipGenerator.withTextColorRemap(InventoryService.SKYBLOCK_TEXT_COLOR_REMAP);
-            }
-
-            generatedObject.addGenerator(tooltipGenerator.build());
+            generatedObject.addGenerator(createHoveredItemTooltip(hoveredItemString, packId, tooltipStyle));
         }
 
         return generatedObject.build();
+    }
+
+    public static String generateAnsi(
+        @Nullable String hoveredItemString,
+        @Nullable String texturePack,
+        @Nullable String tooltipStyle
+    ) {
+        if (hoveredItemString == null) {
+            throw new IllegalArgumentException("hoveredItemString is required to generate ANSI output");
+        }
+
+        PackId packId = getPackId(texturePack);
+        return createHoveredItemTooltip(hoveredItemString, packId, tooltipStyle).renderAnsi();
+    }
+
+    private static MinecraftTooltipGenerator createHoveredItemTooltip(String hoveredItemString, @Nullable PackId packId, @Nullable String tooltipStyle) {
+        MinecraftTooltipGenerator.Builder tooltipGenerator = new MinecraftTooltipGenerator.Builder()
+            .withItemLore(hoveredItemString)
+            .withAlpha(MinecraftTooltip.DEFAULT_ALPHA)
+            .withPadding(MinecraftTooltip.DEFAULT_PADDING)
+            .hasFirstLinePadding(false)
+            .withRenderBorder(true)
+            .withTooltipStyle(tooltipStyle)
+            .withPack(packId);
+
+        if (ShouldApplyHypixelSkyblockTextColor(packId)) {
+            tooltipGenerator = tooltipGenerator.withTextColorRemap(InventoryService.SKYBLOCK_TEXT_COLOR_REMAP);
+        }
+
+        return tooltipGenerator.build();
     }
 }

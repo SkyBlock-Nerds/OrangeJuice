@@ -7,6 +7,7 @@ import net.hypixel.orangejuice.requestmodel.generator.InventoryGeneratorRequest;
 import net.hypixel.orangejuice.requestmodel.generator.submodels.InventoryItem;
 import net.hypixel.orangejuice.service.generator.InventoryService;
 import net.hypixel.orangejuice.util.HttpUtil;
+import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -38,6 +39,29 @@ public class InventoryGeneratorController {
         } catch (Exception exception) {
             log.error("Encountered an error while generating the image", exception);
             return ResponseEntity.status(500).body("An error occurred during image generation: " + exception.getCause());
+        }
+    }
+
+    @Operation(summary = "Generate ANSI hovered-item tooltip", description = "Generates the hovered-item tooltip as ANSI text using the same options as the image endpoint")
+    @PostMapping("/ansi")
+    public ResponseEntity generateAnsi(@RequestBody InventoryGeneratorRequest request) {
+        if (request.getHoveredItemString() == null) {
+            return ResponseEntity.badRequest()
+                .contentType(MediaType.TEXT_PLAIN)
+                .body("hoveredItemString is required to generate ANSI output");
+        }
+
+        try {
+            return ResponseEntity.ok()
+                .contentType(MediaType.TEXT_PLAIN)
+                .body(InventoryService.generateAnsi(
+                    request.getHoveredItemString(),
+                    request.getTexturePack(),
+                    request.getTooltipStyle()
+                ));
+        } catch (Exception exception) {
+            log.error("Encountered an error while generating ANSI inventory tooltip", exception);
+            return ResponseEntity.status(500).body("An error occurred during ANSI generation: " + exception.getCause());
         }
     }
 }
