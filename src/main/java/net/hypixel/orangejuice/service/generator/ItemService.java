@@ -5,7 +5,6 @@ import net.aerh.imagegenerator.impl.MinecraftItemGenerator;
 import net.aerh.imagegenerator.impl.MinecraftPlayerHeadGenerator;
 import net.aerh.imagegenerator.item.GeneratedObject;
 import net.aerh.imagegenerator.pack.PackId;
-import net.hypixel.orangejuice.util.StringUtil;
 import org.jetbrains.annotations.Nullable;
 
 public class ItemService extends GeneratorService {

@@ -1,14 +1,8 @@
 package net.hypixel.orangejuice.service.generator;
 
 import net.aerh.imagegenerator.exception.GeneratorException;
-import net.aerh.imagegenerator.image.GeneratorImageBuilder;
-import net.aerh.imagegenerator.image.MinecraftTooltip;
-import net.aerh.imagegenerator.impl.MinecraftPlayerHeadGenerator;
-import net.aerh.imagegenerator.impl.tooltip.MinecraftTooltipGenerator;
 import net.aerh.imagegenerator.item.GeneratedObject;
-import net.aerh.imagegenerator.pack.PackId;
 import net.hypixel.orangejuice.requestmodel.generator.submodels.MultiDialogueLine;
-import net.hypixel.orangejuice.util.StringUtil;
 import org.jetbrains.annotations.Nullable;
 
 public class MultiDialogueService extends GeneratorService {

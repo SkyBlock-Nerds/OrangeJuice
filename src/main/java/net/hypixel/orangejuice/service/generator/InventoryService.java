@@ -6,7 +6,6 @@ import net.aerh.imagegenerator.impl.MinecraftInventoryGenerator;
 import net.aerh.imagegenerator.impl.tooltip.MinecraftTooltipGenerator;
 import net.aerh.imagegenerator.item.GeneratedObject;
 import net.aerh.imagegenerator.pack.PackId;
-import net.hypixel.orangejuice.util.StringUtil;
 import org.jetbrains.annotations.Nullable;
 
 public class InventoryService extends GeneratorService {
