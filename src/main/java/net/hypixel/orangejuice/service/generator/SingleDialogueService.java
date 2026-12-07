@@ -16,6 +16,23 @@ public class SingleDialogueService extends GeneratorService {
         abiphone = abiphone != null && abiphone;
         maxLineLength = maxLineLength == null ? 91 : maxLineLength;
 
+        return internalGenerateDialogue(formatDialogue(npcName, dialogue, abiphone), maxLineLength, skinValue, texturePack);
+    }
+
+    public static String generateAnsi(
+        String npcName,
+        String[] dialogue,
+        @Nullable Integer maxLineLength,
+        @Nullable Boolean abiphone,
+        @Nullable String texturePack
+    ) {
+        abiphone = abiphone != null && abiphone;
+        maxLineLength = maxLineLength == null ? 91 : maxLineLength;
+
+        return internalGenerateDialogueAnsi(formatDialogue(npcName, dialogue, abiphone), maxLineLength, texturePack);
+    }
+
+    private static String[] formatDialogue(String npcName, String[] dialogue, boolean abiphone) {
         for (int i = 0; i < dialogue.length; i++) {
             dialogue[i] = "&e[NPC] " + npcName + "&f: " + (abiphone ? "&b%%ABIPHONE%%&f " : "") + dialogue[i];
             String line = dialogue[i];
@@ -31,6 +48,6 @@ public class SingleDialogueService extends GeneratorService {
             }
         }
 
-        return internalGenerateDialogue(dialogue, maxLineLength, skinValue, texturePack);
+        return dialogue;
     }
 }

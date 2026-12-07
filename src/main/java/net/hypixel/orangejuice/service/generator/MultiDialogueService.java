@@ -18,6 +18,23 @@ public class MultiDialogueService extends GeneratorService {
         abiphone = abiphone != null && abiphone;
         maxLineLength = maxLineLength == null ? 91 : maxLineLength;
 
+        return internalGenerateDialogue(formatDialogue(npcNames, dialogue, abiphone), maxLineLength, skinValue, texturePack);
+    }
+
+    public static String generateAnsi(
+        String[] npcNames,
+        MultiDialogueLine[] dialogue,
+        @Nullable Integer maxLineLength,
+        @Nullable Boolean abiphone,
+        @Nullable String texturePack
+    ) {
+        abiphone = abiphone != null && abiphone;
+        maxLineLength = maxLineLength == null ? 91 : maxLineLength;
+
+        return internalGenerateDialogueAnsi(formatDialogue(npcNames, dialogue, abiphone), maxLineLength, texturePack);
+    }
+
+    private static String[] formatDialogue(String[] npcNames, MultiDialogueLine[] dialogue, boolean abiphone) {
         String[] lines = new String[dialogue.length];
 
         for (int i = 0; i < dialogue.length; i++) {
@@ -39,6 +56,6 @@ public class MultiDialogueService extends GeneratorService {
             }
         }
 
-        return internalGenerateDialogue(lines, maxLineLength, skinValue, texturePack);
+        return lines;
     }
 }

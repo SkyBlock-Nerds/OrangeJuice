@@ -8,6 +8,7 @@ import net.hypixel.orangejuice.requestmodel.generator.SingleDialogueGeneratorReq
 import net.hypixel.orangejuice.service.generator.MultiDialogueService;
 import net.hypixel.orangejuice.service.generator.SingleDialogueService;
 import net.hypixel.orangejuice.util.HttpUtil;
+import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -40,6 +41,25 @@ public class MultiDialogueGeneratorController {
         }
     }
 
+    @Operation(summary = "Generate single dialogue as ANSI", description = "Generates a single dialogue as ANSI text using the same options as the image endpoint")
+    @PostMapping("/single/ansi")
+    public ResponseEntity generateSingleAnsi(@RequestBody SingleDialogueGeneratorRequest request) {
+        try {
+            return ResponseEntity.ok()
+                .contentType(MediaType.TEXT_PLAIN)
+                .body(SingleDialogueService.generateAnsi(
+                    request.getNpcName(),
+                    request.getDialogue(),
+                    request.getMaxLineLength(),
+                    request.getAbiphone(),
+                    request.getTexturePack()
+                ));
+        } catch (Exception exception) {
+            log.error("Encountered an error while generating ANSI dialogue", exception);
+            return ResponseEntity.status(500).body("An error occurred during ANSI generation: " + exception.getCause());
+        }
+    }
+
     @Operation(summary = "Generate multi dialogue", description = "Generates a multi dialogue image based on the provided request")
     @PostMapping("/multi")
     public ResponseEntity generate(@RequestBody MultiDialogueGeneratorRequest request) {
@@ -57,6 +77,25 @@ public class MultiDialogueGeneratorController {
         } catch (Exception exception) {
             log.error("Encountered an error while generating the image", exception);
             return ResponseEntity.status(500).body("An error occurred during image generation: " + exception.getCause());
+        }
+    }
+
+    @Operation(summary = "Generate multi dialogue as ANSI", description = "Generates a multi dialogue as ANSI text using the same options as the image endpoint")
+    @PostMapping("/multi/ansi")
+    public ResponseEntity generateMultiAnsi(@RequestBody MultiDialogueGeneratorRequest request) {
+        try {
+            return ResponseEntity.ok()
+                .contentType(MediaType.TEXT_PLAIN)
+                .body(MultiDialogueService.generateAnsi(
+                    request.getNpcNames(),
+                    request.getDialogue(),
+                    request.getMaxLineLength(),
+                    request.getAbiphone(),
+                    request.getTexturePack()
+                ));
+        } catch (Exception exception) {
+            log.error("Encountered an error while generating ANSI dialogue", exception);
+            return ResponseEntity.status(500).body("An error occurred during ANSI generation: " + exception.getCause());
         }
     }
 }

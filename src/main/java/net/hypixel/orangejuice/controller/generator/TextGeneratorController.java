@@ -6,6 +6,7 @@ import lombok.extern.log4j.Log4j2;
 import net.hypixel.orangejuice.requestmodel.generator.TextGeneratorRequest;
 import net.hypixel.orangejuice.service.generator.TextService;
 import net.hypixel.orangejuice.util.HttpUtil;
+import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -37,6 +38,28 @@ public class TextGeneratorController {
         } catch (Exception exception) {
             log.error("Encountered an error while generating the image", exception);
             return ResponseEntity.status(500).body("An error occurred during image generation: " + exception.getCause());
+        }
+    }
+
+    @Operation(summary = "Generate ANSI text", description = "Generates ANSI-rendered text using the same options as the image endpoint")
+    @PostMapping("/ansi")
+    public ResponseEntity generateAnsi(@RequestBody TextGeneratorRequest request) {
+        try {
+            return ResponseEntity.ok()
+                .contentType(MediaType.TEXT_PLAIN)
+                .body(TextService.generateAnsi(
+                    request.getText(),
+                    request.getCentered(),
+                    request.getAlpha(),
+                    request.getPadding(),
+                    request.getMaxLineLength(),
+                    request.getRenderBorder(),
+                    request.getTexturePack(),
+                    request.getTooltipStyle()
+                ));
+        } catch (Exception exception) {
+            log.error("Encountered an error while generating ANSI text", exception);
+            return ResponseEntity.status(500).body("An error occurred during ANSI generation: " + exception.getCause());
         }
     }
 }
