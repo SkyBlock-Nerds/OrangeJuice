@@ -49,13 +49,8 @@ public class TextGeneratorController {
                 .contentType(MediaType.TEXT_PLAIN)
                 .body(TextService.generateAnsi(
                     request.getText(),
-                    request.getCentered(),
-                    request.getAlpha(),
-                    request.getPadding(),
                     request.getMaxLineLength(),
-                    request.getRenderBorder(),
-                    request.getTexturePack(),
-                    request.getTooltipStyle()
+                    request.getTexturePack()
                 ));
         } catch (Exception exception) {
             log.error("Encountered an error while generating ANSI text", exception);
