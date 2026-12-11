@@ -27,11 +27,16 @@ public class TextService extends GeneratorService {
 
     public static String generateAnsi(
         String text,
+        @Nullable Boolean centered,
+        @Nullable Integer alpha,
+        @Nullable Integer padding,
         @Nullable Integer maxLineLength,
-        @Nullable String texturePack
+        @Nullable Boolean renderBorder,
+        @Nullable String texturePack,
+        @Nullable String tooltipStyle
     ) {
         return createTooltipGenerator(
-            text, null, null, null, maxLineLength, null, texturePack, null
+            text, centered, alpha, padding, maxLineLength, renderBorder, texturePack, tooltipStyle
         ).renderAnsi();
     }
 
