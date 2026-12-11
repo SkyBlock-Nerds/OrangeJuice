@@ -12,7 +12,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-@Tag(name = "Text Generator", description = "APIs for text generation")
+@Tag(name = "Ansi Generator", description = "APIs for ansi text generation")
 @Log4j2
 @RestController
 @RequestMapping("/generator/ansi")
