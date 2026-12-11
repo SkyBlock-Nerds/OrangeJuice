@@ -42,8 +42,8 @@ public class TextGeneratorController {
     }
 
     @Operation(summary = "Generate ANSI text", description = "Generates ANSI-rendered text using the same options as the image endpoint")
-    @PostMapping("/ansi")
-    public ResponseEntity generateAnsi(@RequestBody TextGeneratorRequest request) {
+    @PostMapping("/ansi/from-full")
+    public ResponseEntity generateAnsiFromFull(@RequestBody TextGeneratorRequest request) {
         try {
             return ResponseEntity.ok()
                 .contentType(MediaType.TEXT_PLAIN)
