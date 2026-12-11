@@ -43,19 +43,14 @@ public class TextGeneratorController {
 
     @Operation(summary = "Generate ANSI text", description = "Generates ANSI-rendered text using the same options as the image endpoint")
     @PostMapping("/ansi")
-    public ResponseEntity generateAnsi(@RequestBody TextGeneratorRequest request) {
+    public ResponseEntity generateAnsiFromFull(@RequestBody TextGeneratorRequest request) {
         try {
             return ResponseEntity.ok()
                 .contentType(MediaType.TEXT_PLAIN)
                 .body(TextService.generateAnsi(
                     request.getText(),
-                    request.getCentered(),
-                    request.getAlpha(),
-                    request.getPadding(),
                     request.getMaxLineLength(),
-                    request.getRenderBorder(),
-                    request.getTexturePack(),
-                    request.getTooltipStyle()
+                    request.getTexturePack()
                 ));
         } catch (Exception exception) {
             log.error("Encountered an error while generating ANSI text", exception);
